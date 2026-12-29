@@ -137,10 +137,10 @@
       <h1>Reusable <span class="gradient-text">Claude Code Skills</span></h1>
       <p class="subtitle">
         Runbooks and helper scripts for Claude Code: safe cleanup, multi-agent orchestration, writing checks,
-        Qwen Cloud image and video tools, and audiobook builders.
+        image and video generation in your Chrome, Colab, Qwen Cloud image and video tools, and audiobook builders.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#skills">Explore 7 Skills</a>
+        <a class="btn btn-primary" href="#skills">Explore 13 Skills</a>
         <a class="btn" href="#install">Install</a>
         <a class="btn" href="https://github.com/rhedak/claude-skills" target="_blank" rel="noopener">View on GitHub</a>
       </div>
@@ -214,6 +214,64 @@
           <div class="card-actions">
             <a href="https://github.com/rhedak/claude-skills/blob/main/skills/audiobook-speakers/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
             <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/audiobook-speakers ~/.claude/skills/audiobook-speakers">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>grok-imagine-drive</h3><span class="tag">Image Gen</span></div>
+          <p>Make or edit one Grok Imagine image in your Chrome with Claude in Chrome, then download it by post id and file it.</p>
+          <div class="meta-list"><span class="pill">file_result.py</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/grok-imagine-drive/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/grok-imagine-drive ~/.claude/skills/grok-imagine-drive">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>gemini-imagine-drive</h3><span class="tag">Image Gen</span></div>
+          <p>Generate or edit images in Gemini's Images mode with Claude in Chrome, file the download, and stitch two 3:4 halves into a 1600×1200 split panel.</p>
+          <div class="meta-list"><span class="pill">file_result.py</span><span class="pill">stitch_split.py</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/gemini-imagine-drive/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/gemini-imagine-drive ~/.claude/skills/gemini-imagine-drive">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>flow-music-drive</h3><span class="tag">Music</span></div>
+          <p>Generate instrumental tracks in Google Flow Music with Claude in Chrome, and check loudness and spectrum with ffmpeg.</p>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/flow-music-drive/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/flow-music-drive ~/.claude/skills/flow-music-drive">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>colab-credits</h3><span class="tag">Colab Utility</span></div>
+          <p>Read-only check of remaining Colab compute units, burn rate and renewal date in your Chrome.</p>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/colab-credits/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/colab-credits ~/.claude/skills/colab-credits">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>qwen-crop-edit</h3><span class="tag">Image Repair</span></div>
+          <p>Fix one small defect: cut a tight crop, edit it with qwen-cloud, and paste it back with a feathered mask.</p>
+          <div class="meta-list"><span class="pill">crop_edit.py</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/qwen-crop-edit/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/qwen-crop-edit ~/.claude/skills/qwen-crop-edit">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>minimax-h3-colab</h3><span class="tag">Video + Audio</span></div>
+          <p>Generate video with synchronized stereo audio on MiniMax H3 running on a Colab GPU, through the ComfyUI REST API. Includes the notebook and a CLI.</p>
+          <div class="meta-list"><span class="pill">minimax_h3_cli.py</span><span class="pill">minimax_h3_colab.ipynb</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/minimax-h3-colab/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/minimax-h3-colab ~/.claude/skills/minimax-h3-colab">Copy symlink</button>
           </div>
         </article>
       </div>

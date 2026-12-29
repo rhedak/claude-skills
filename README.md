@@ -4,8 +4,7 @@ Reusable skills for [Claude Code](https://claude.com/claude-code): short runbook
 that tell Claude how to handle a particular kind of task. Each skill is a folder
 under `skills/` with a `SKILL.md` file.
 
-For the Gemini / Antigravity versions (browser-driven image and music tools,
-Colab helpers), see **[rhedak/gemini-skills](https://github.com/rhedak/gemini-skills)**
+The browser skills use Claude in Chrome. Gemini and Antigravity versions of these skills, and the Gemini-only runbooks, are in **[rhedak/gemini-skills](https://github.com/rhedak/gemini-skills)**
 ([site](https://rhedak.github.io/gemini-skills/)).
 
 ## Skills
@@ -19,6 +18,12 @@ Colab helpers), see **[rhedak/gemini-skills](https://github.com/rhedak/gemini-sk
 | [`happy-wan`](skills/happy-wan/SKILL.md) | Make one HappyWan video clip from a picture on Qwen Cloud's Token Plan. Interactive use only, one clip per request. Needs `qwen-cloud` installed. |
 | [`create-audiobook`](skills/create-audiobook/SKILL.md) | Turn a story folder into MP3 chapters: asks each decision, runs the builder, checks the result. Needs the audiobook_tts package. |
 | [`audiobook-speakers`](skills/audiobook-speakers/SKILL.md) | Tag a story's dialogue with speaker names for a multi-voice audiobook. Needs the audiobook_tts package. |
+| [`grok-imagine-drive`](skills/grok-imagine-drive/SKILL.md) | Make or edit one Grok Imagine image in the user's Chrome with Claude in Chrome, download it by post id, and file it. |
+| [`gemini-imagine-drive`](skills/gemini-imagine-drive/SKILL.md) | Generate or edit images in Gemini's Images mode with Claude in Chrome, file the download safely, and stitch two 3:4 halves into a 1600x1200 split panel. |
+| [`flow-music-drive`](skills/flow-music-drive/SKILL.md) | Generate instrumental tracks in Google Flow Music with Claude in Chrome, and check them with ffmpeg. |
+| [`colab-credits`](skills/colab-credits/SKILL.md) | Read remaining Google Colab compute units, burn rate and renewal date, read-only, in the user's Chrome. |
+| [`qwen-crop-edit`](skills/qwen-crop-edit/SKILL.md) | Fix a small defect in an image: cut a crop, edit it with `qwen-cloud`, and paste it back with a feathered mask. |
+| [`minimax-h3-colab`](skills/minimax-h3-colab/SKILL.md) | Generate video with audio on MiniMax H3 running on a Colab GPU, through the ComfyUI REST API. Includes the notebook and a CLI. |
 
 ## Install
 
@@ -59,6 +64,12 @@ Install `qwen-cloud` before `happy-wan`, since its scripts are used by both.
 [rhedak/audiobook_tts](https://github.com/rhedak/audiobook_tts). Clone it and run
 `uv sync --extra omnivoice --extra heteronyms` in its root.
 
+### Browser skills
+
+The `grok-imagine-drive`, `gemini-imagine-drive`, `flow-music-drive` and `colab-credits` skills drive websites with
+Claude in Chrome, so they need you to be signed in there. Load the tools with one `ToolSearch` call (the
+`chrome-steps.md` file in each folder lists the exact names). The skills never submit or buy without you saying so.
+
 ## Testing
 
 - `auto-thesaurus`: checked against the tool's `--help` output, and on a sample
@@ -70,5 +81,8 @@ Install `qwen-cloud` before `happy-wan`, since its scripts are used by both.
 - `audiobook` skills: the `audiobook-build` flags they use (`--samples`, `--seed`,
   `--clone-voices`) were checked against `--help`. No audio was built.
 - `happy-wan`: its video script was run with `--dry-run` (nothing sent).
+- `grok-imagine-drive`, `gemini-imagine-drive`: the file helpers were run on synthetic images (filing by post id, and `stitch_split.py` gives 1600x1200). The Grok and Gemini pages were checked read-only in Chrome on 29 Dec. No image was generated.
+- `qwen-crop-edit`: cut and paste round-trip on a synthetic image (the unchanged patch pastes back exactly).
+- `flow-music-drive`, `colab-credits`, `minimax-h3-colab`: documentation and CLI help only. Live runs need your accounts and cost quota or compute units.
 - `orchestrator`: documentation only. Checked against the current Claude Code agent names and model options.
 - `create-audiobook` and `audiobook-speakers`: documentation only. The tools they call were checked, but no audio was built.
