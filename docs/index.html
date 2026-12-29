@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>claude-skills — Reusable Skills for Claude Code</title>
+  <meta name="description" content="Open-source MIT-licensed skills for Claude Code: a safe cleanup helper, a multi-agent orchestrator, a thesaurus checker, Qwen Cloud image and video tools, and audiobook builders." />
+  <meta property="og:title" content="claude-skills — Reusable Skills for Claude Code" />
+  <meta property="og:description" content="Open-source MIT-licensed skills for Claude Code: cleanup, orchestration, writing checks, Qwen Cloud image and video, and audiobooks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rhedak.github.io/claude-skills/" />
+  <meta property="og:image" content="https://rhedak.github.io/claude-skills/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="claude-skills — Reusable Skills for Claude Code" />
+  <meta name="twitter:description" content="Open-source MIT-licensed skills for Claude Code: cleanup, orchestration, writing checks, Qwen Cloud image and video, and audiobooks." />
+  <meta name="twitter:image" content="https://rhedak.github.io/claude-skills/og-banner.jpg" />
+  <style>
+    :root {
+      --bg: #0b0e14; --surface: #121722; --surface-hover: #181f2e; --border: #252f45;
+      --text: #e6ebf5; --muted: #93a1be; --accent: #e8956f; --accent-2: #e2708c;
+      --code-bg: #080a0f; --success: #34d399; --radius: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #faf7f4; --surface: #ffffff; --surface-hover: #f5efe9; --border: #e6dcd3;
+        --text: #1f1a17; --muted: #5b5049; --accent: #c4623f; --accent-2: #b0456a;
+        --code-bg: #f3ede8; --success: #059669;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      background:
+        radial-gradient(900px 420px at 15% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+        radial-gradient(800px 380px at 85% 0%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 60%),
+        var(--bg);
+      color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 20px 0; border-bottom: 1px solid var(--border); backdrop-filter: blur(8px);
+      position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 82%, transparent); z-index: 10;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: inline-block; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .subtitle { max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-hover); text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    section { padding: 36px 0; }
+    h2 { font-size: 1.5rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .section-desc { color: var(--muted); margin: 0 0 24px; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card h3 { margin: 0; font-size: 1.08rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tag {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px;
+      border-radius: 6px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); white-space: nowrap;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; flex: 1; }
+    .meta-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: var(--muted);
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+    }
+    .card-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px;
+      border-top: 1px solid var(--border); font-size: 0.88rem;
+    }
+    .copy-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 7px;
+      padding: 4px 10px; font-size: 0.8rem; cursor: pointer; font-family: inherit;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+    .copy-btn.copied { color: var(--success); border-color: var(--success); }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em;
+      background: var(--code-bg); padding: 2px 6px; border-radius: 5px;
+    }
+    pre {
+      margin: 10px 0 0; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5;
+    }
+    pre code { background: none; padding: 0; }
+    .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    footer {
+      margin-top: 48px; padding: 28px 0 44px; border-top: 1px solid var(--border); color: var(--muted);
+      font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="brand-dot"></span><span>claude-skills</span></a>
+      <nav class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/rhedak/claude-skills" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">MIT Licensed · Open Source</div>
+      <h1>Reusable <span class="gradient-text">Claude Code Skills</span></h1>
+      <p class="subtitle">
+        Runbooks and helper scripts for Claude Code: safe cleanup, multi-agent orchestration, writing checks,
+        Qwen Cloud image and video tools, and audiobook builders.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#skills">Explore 7 Skills</a>
+        <a class="btn" href="#install">Install</a>
+        <a class="btn" href="https://github.com/rhedak/claude-skills" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Included Skills</h2>
+      <p class="section-desc">Each skill is a folder under <code>skills/&lt;name&gt;/</code> with a <code>SKILL.md</code> runbook and any scripts it needs.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3>safe-cleanup</h3><span class="tag">Utility</span></div>
+          <p>Delete temp and scratch files through Python instead of <code>rm -rf</code>, which avoids the Bash confirmation prompt. Guardrails keep it away from anything that isn't scratch.</p>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/safe-cleanup/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/safe-cleanup ~/.claude/skills/safe-cleanup">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>orchestrator</h3><span class="tag">Workflow</span></div>
+          <p>How to run a long multi-step investigation with subagents: pick the cheapest capable model, keep judgment in the main session, and measure against written predictions.</p>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/orchestrator/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/orchestrator ~/.claude/skills/orchestrator">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>auto-thesaurus</h3><span class="tag">Writing</span></div>
+          <p>Find repeated words in a draft and suggest synonyms, using a local offline thesaurus tool. Needs <code>uv</code> and the tool cloned locally.</p>
+          <div class="meta-list"><span class="pill">AUTO_THESAURUS_DIR</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/auto-thesaurus/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/auto-thesaurus ~/.claude/skills/auto-thesaurus">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>qwen-cloud</h3><span class="tag">Image</span></div>
+          <p>Edit or translate a picture with Qwen Cloud, and cut out a flat magenta background locally. Ships its scripts in <code>scripts/</code>.</p>
+          <div class="meta-list"><span class="pill">qwen-cloud-edit.py</span><span class="pill">cutout.py</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/qwen-cloud/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/qwen-cloud ~/.claude/skills/qwen-cloud">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>happy-wan</h3><span class="tag">Video</span></div>
+          <p>Make one HappyWan video clip from a picture on Qwen Cloud's Token Plan. Interactive use only, one clip per request. Install <code>qwen-cloud</code> too.</p>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/happy-wan/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/happy-wan ~/.claude/skills/happy-wan">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>create-audiobook</h3><span class="tag">Audio</span></div>
+          <p>Turn a story folder into MP3 chapters. Asks each decision first, runs the builder, and checks the result. Needs the audiobook_tts package.</p>
+          <div class="meta-list"><span class="pill">audiobook-build</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/create-audiobook/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/create-audiobook ~/.claude/skills/create-audiobook">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>audiobook-speakers</h3><span class="tag">Audio</span></div>
+          <p>Tag a story's dialogue with speaker names for a multi-voice audiobook: agree the voices, lock them, and check for missed narration. Needs audiobook_tts.</p>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/claude-skills/blob/main/skills/audiobook-speakers/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/claude-skills/skills/audiobook-speakers ~/.claude/skills/audiobook-speakers">Copy symlink</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Installation</h2>
+      <p class="section-desc">Clone the repository once, then symlink the skills you want globally or per project.</p>
+      <div class="install-grid">
+        <div class="panel">
+          <strong>Global (all projects on this machine)</strong>
+          <pre><code>git clone git@github.com:rhedak/claude-skills.git
+mkdir -p ~/.claude/skills
+ln -s "$PWD/claude-skills/skills/safe-cleanup" ~/.claude/skills/safe-cleanup</code></pre>
+        </div>
+        <div class="panel">
+          <strong>Per project (this workspace only)</strong>
+          <pre><code>mkdir -p .claude/skills
+ln -s /path/to/claude-skills/skills/orchestrator \
+  .claude/skills/orchestrator</code></pre>
+        </div>
+      </div>
+      <p class="section-desc" style="margin-top:24px">Gemini and Antigravity versions of the browser-driven and Colab skills live in <a href="https://github.com/rhedak/gemini-skills" target="_blank" rel="noopener">rhedak/gemini-skills</a>.</p>
+    </section>
+
+    <footer>
+      <span>Released under the <a href="https://github.com/rhedak/claude-skills/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</span>
+      <span>Third-party services and model weights are governed by their own terms and licenses.</span>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
