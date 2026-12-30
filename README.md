@@ -16,6 +16,7 @@ The browser skills use Claude in Chrome. Gemini and Antigravity versions of thes
 | [`auto-thesaurus`](skills/auto-thesaurus/SKILL.md) | Find repeated words in a draft and suggest synonyms, using a local offline thesaurus tool. Needs the tool installed (see below). |
 | [`qwen-cloud`](skills/qwen-cloud/SKILL.md) | Edit or translate a picture with Qwen Cloud, and cut out a flat magenta background locally. Bundles its scripts in `skills/qwen-cloud/scripts/`. |
 | [`happy-wan`](skills/happy-wan/SKILL.md) | Make one HappyWan video clip from a picture on Qwen Cloud's Token Plan. Interactive use only, one clip per request. Needs `qwen-cloud` installed. |
+| [`omnivoice`](skills/omnivoice/SKILL.md) | Speech with the local OmniVoice model: design a voice from attributes, lock it, speak single lines or batches, and check takes by transcription. Apple Silicon; needs `audiobook_tts`. |
 | [`create-audiobook`](skills/create-audiobook/SKILL.md) | Turn a story folder into MP3 chapters: asks each decision, runs the builder, checks the result. Needs the audiobook_tts package. |
 | [`audiobook-speakers`](skills/audiobook-speakers/SKILL.md) | Tag a story's dialogue with speaker names for a multi-voice audiobook. Needs the audiobook_tts package. |
 | [`grok-imagine-drive`](skills/grok-imagine-drive/SKILL.md) | Make or edit one Grok Imagine image in the user's Chrome with Claude in Chrome, download it by post id, and file it. |
@@ -58,6 +59,10 @@ The scripts read keys from environment variables (`QWEN_CLOUD_FREE_KEY` for
 can read the Keychain instead. Install with `pip install numpy pillow` for `cutout.py`.
 Install `qwen-cloud` before `happy-wan`, since its scripts are used by both.
 
+### omnivoice setup
+
+Clone [rhedak/audiobook_tts](https://github.com/rhedak/audiobook_tts) into `~/git` and run `uv sync --extra omnivoice` in its root.
+
 ### audiobook setup
 
 `create-audiobook` and `audiobook-speakers` run the tools in
@@ -80,6 +85,7 @@ Claude in Chrome, so they need you to be signed in there. Load the tools with on
   No real API calls were made.
 - `audiobook` skills: the `audiobook-build` flags they use (`--samples`, `--seed`,
   `--clone-voices`) were checked against `--help`. No audio was built.
+- `omnivoice`: on one Mac, a line was generated, its voice locked and reused, and both lines transcribed correctly. A fresh install was not tried.
 - `happy-wan`: its video script was run with `--dry-run` (nothing sent).
 - `grok-imagine-drive`, `gemini-imagine-drive`: the file helpers were run on synthetic images (filing by post id, and `stitch_split.py` gives 1600x1200). The Grok and Gemini pages were checked read-only in Chrome on 29 Dec. No image was generated.
 - `qwen-crop-edit`: cut and paste round-trip on a synthetic image (the unchanged patch pastes back exactly).
