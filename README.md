@@ -25,6 +25,7 @@ The browser skills use Claude in Chrome. Gemini and Antigravity versions of thes
 | [`colab-credits`](skills/colab-credits/SKILL.md) | Read remaining Google Colab compute units, burn rate and renewal date, read-only, in the user's Chrome. |
 | [`qwen-crop-edit`](skills/qwen-crop-edit/SKILL.md) | Fix a small defect in an image: cut a crop, edit it with `qwen-cloud`, and paste it back with a feathered mask. |
 | [`minimax-h3-colab`](skills/minimax-h3-colab/SKILL.md) | Generate video with audio on MiniMax H3 running on a Colab GPU, through the ComfyUI REST API. Includes the notebook and a CLI. |
+| [`minimax-h3-local`](skills/minimax-h3-local/SKILL.md) | Run MiniMax H3 video+audio and image generation or editing locally on Apple Silicon with `mlx-serve`. No cloud credits; needs the models downloaded to `~/.mlx-serve/models/`. |
 
 ## Install
 
