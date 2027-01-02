@@ -39,7 +39,7 @@ curl -s http://127.0.0.1:11234/v1/models
 
 ## Video Generation (`POST /v1/video/generations`)
 
-Use `"stream": true` for SSE `progress` events ending in a `complete` event.
+Use `"stream": true` for an SSE stream. Every line is a `data:` line with a JSON `"type"` field (there are no named `event:` lines): `"progress"` events (`stage`, `step`, `total`), then one `"complete"` event, or an `"error"` event on failure.
 
 Key request fields:
 - `model`: `"ddalcu/MiniMax-H3-FL2VA-MLX-Serve-4bit"`
@@ -51,7 +51,7 @@ Key request fields:
 - `first_frame_image`: optional base64 PNG/JPEG (cover-cropped to canvas)
 - `last_frame_image`: optional base64 PNG/JPEG (cover-cropped to canvas)
 
-Exact `complete` SSE event schema (important — `frames` is an **int**, not the bytes!):
+Exact `complete` event schema (`"type": "complete"`; important — `frames` is an **int**, not the bytes!):
 - `frames` (int), `width` (int), `height` (int), `fps` (24)
 - `format`: `"rgb8"`, `data`: base64 raw `rgb24` bytes (`width * height * 3 * frames`)
 - `audio_sample_rate`: `32000`, `audio_channels`: `2`, `audio_format`: `"pcm_s16le"`
